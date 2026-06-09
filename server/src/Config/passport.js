@@ -1,6 +1,6 @@
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
-import User from "../Models/User.model.js";
+import User from "../Modules/user/model/user.model.js";
 import dotenv from "dotenv";
 
 dotenv.config();
