@@ -14,8 +14,11 @@ const paymentSchema = new mongoose.Schema({
 
   orderId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "",
+    ref: "Order",
     required: true,
+  },
+  pidx: {
+    type: String,
   },
   transactionId: {
     type: String,

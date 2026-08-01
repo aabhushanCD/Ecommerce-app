@@ -21,7 +21,7 @@ export const verifyPayment = async (req, res, next) => {
 
     // 🔍 Verify payment with Khalti API
     const response = await axios.post(
-      "https://khalti.com/api/v2/payment/verify/",
+      "https://dev.khalti.com/api/v2/payment/verify/",
       {
         token: transactionId,
         amount: totalAmount * 100, // Khalti expects paisa

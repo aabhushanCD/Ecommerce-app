@@ -26,7 +26,7 @@ const orderSchema = new mongoose.Schema(
     totalAmount: Number,
     paymentMethod: {
       type: String,
-      enum: ["Online", "COD"],
+      enum: ["ONLINE", "COD"],
       required: true,
     },
     paymentStatus: {
@@ -44,6 +44,7 @@ const orderSchema = new mongoose.Schema(
       ref: "Address",
     },
     transactionId: String,
+    orderGroupId: { type: String, index: true },
   },
   { timestamps: true },
 );

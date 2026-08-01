@@ -80,6 +80,11 @@ export const useCheckout = () => {
           type === "buyNow"
             ? await buyNow(payload)
             : await placedOrder(payload);
+       
+        if (res.data?.paymentUrl) {
+          window.location.href = res.data.paymentUrl;
+          return;
+        }
         setOrderState({
           status: "success",
           orderId: res?.data?.orderId ?? null,
@@ -88,6 +93,7 @@ export const useCheckout = () => {
 
         return res;
       } catch (err) {
+        console.error("❌ Order placement failed:", err);
         const { message } = normalizeError(err);
         setOrderState({ status: "error", orderId: null, error: message });
       }
